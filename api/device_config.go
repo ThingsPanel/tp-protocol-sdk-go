@@ -3,32 +3,26 @@ package api
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
 )
 
 // 请求结构体
 type DeviceConfigRequest struct {
-	DeviceID    string `json:"DeviceId"`
-	AccessToken string `json:"AccessToken"`
-}
-
-// 子设备信息结构体
-type SubDevice struct {
-	AccessToken   string                 `json:"AccessToken"`
-	DeviceID      string                 `json:"DeviceId"`
-	SubDeviceAddr string                 `json:"SubDeviceAddr"`
-	Config        map[string]interface{} `json:"Config"`
+	DeviceID     string `json:"device_id"`
+	Voucher      string `json:"voucher"`
+	DeviceNumber string `json:"device_number"`
 }
 
 // 设备信息结构体
 type DeviceConfigResponseData struct {
-	AccessToken  string                 `json:"AccessToken"`
-	DeviceType   string                 `json:"DeviceType"`
-	ID           string                 `json:"Id"`
-	ProtocolType string                 `json:"ProtocolType"`
-	SubDevices   []SubDevice            `json:"SubDevices"`
-	DeviceConfig map[string]interface{} `json:"DeviceConfig"`
+	Voucher                string                 `json:"voucher"`
+	DeviceType             string                 `json:"device_type"`
+	ID                     string                 `json:"id"`
+	ProtocolType           string                 `json:"Protocol_type"`
+	SubDevices             []SubDevice            `json:"sub_devices"`
+	Config                 map[string]interface{} `json:"config"`
+	ProtocolConfigTemplate map[string]interface{} `json:"protocol_config_template"` // 子设备配置的protocol_config
 }
 
 // 响应结构体
@@ -42,7 +36,7 @@ type DeviceConfigResponse struct {
 func (a *API) GetDeviceConfig(request DeviceConfigRequest) (*DeviceConfigResponse, error) {
 
 	// 构建API终端的URL
-	apiEndpoint := fmt.Sprintf("%s/api/plugin/device/config", a.BaseURL)
+	apiEndpoint := fmt.Sprintf("%s/api/v1/plugin/device/config", a.BaseURL)
 
 	// 向API发送POST请求
 	resp, err := a.doPostRequest(apiEndpoint, request)
@@ -59,7 +53,7 @@ func (a *API) GetDeviceConfig(request DeviceConfigRequest) (*DeviceConfigRespons
 	}
 
 	// 读取整个响应体。
-	p, err := ioutil.ReadAll(resp.Body)
+	p, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil, fmt.Errorf("读取响应失败: %w", err)
 	}

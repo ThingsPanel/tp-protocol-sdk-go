@@ -10,12 +10,13 @@ import (
 
 func main() {
 	// 创建一个新的客户端实例
-	client := tpprotocolsdkgo.NewClient("http://dev.thingspanel.cn") // 替换为你的baseURL
+	client := tpprotocolsdkgo.NewClient("http://127.0.0.1:9999") // 替换为你的baseURL
 
 	// 创建一个新的设备配置请求
 	request := api.DeviceConfigRequest{
-		DeviceID:    "",                                     // 替换为你的DeviceID
-		AccessToken: "7672992c-74f7-ea00-38b0-eae00117349b", // 替换为你的AccessToken
+		DeviceID:     "",                         // 替换为你的DeviceID
+		Voucher:      "{\"reg_pkg\":\"xxxxxx\"}", // 替换为你的AccessToken
+		DeviceNumber: "",                         // 替换为你的DeviceNumber
 	}
 
 	// 使用客户端来获取设备配置
